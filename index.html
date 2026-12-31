@@ -1,0 +1,1223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <title>APLVERSE — Your Artists. Your Universe.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================================== -->
+    <!-- LOADING SCREEN                        -->
+    <!-- ===================================== -->
+
+    <div id="loading-screen" class="screen active">
+        <div class="loading-inner">
+            <div class="loading-logo">APL<span>VERSE</span></div>
+            <p class="loading-tagline">YOUR ARTISTS. YOUR UNIVERSE.</p>
+            <div class="loading-line">
+                <div class="loading-line-progress"></div>
+            </div>
+            <p class="loading-message">Preparing your universe...</p>
+        </div>
+        <div class="loading-version">APLVERSE PREVIEW · VERSION 1.0</div>
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- LOGIN SCREEN                          -->
+    <!-- ===================================== -->
+
+    <section id="login-screen" class="screen">
+        <div class="login-layout">
+
+            <div class="login-brand-panel">
+                <div class="login-brand-logo">APL<span>VERSE</span></div>
+                <div class="login-brand-content">
+                    <p class="eyebrow">A WORLD CONNECTED BY ARTISTS</p>
+                    <h1>Your artists.<br>Your universe.</h1>
+                    <p>One place to follow artists, discover communities, watch exclusive content, and connect with fans worldwide.</p>
+                </div>
+                <div class="login-brand-bottom">
+                    <span>APOLLO ENTERTAINMENT GROUP</span>
+                    <span>EST. 2014</span>
+                </div>
+            </div>
+
+            <div class="login-form-panel">
+                <div class="mobile-login-logo">APL<span>VERSE</span></div>
+
+                <div class="login-form-heading">
+                    <p class="eyebrow">WELCOME BACK</p>
+                    <h2>Sign in.</h2>
+                    <p>Continue where your universe left off.</p>
+                </div>
+
+                <form id="login-form">
+                    <label for="username">Username or email</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        value="mordredus"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="toggle-password" class="password-toggle">SHOW</button>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="check-label">
+                            <input type="checkbox" id="remember-me">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" id="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="button button-light button-full">
+                        SIGN IN <span>→</span>
+                    </button>
+
+                    <p id="login-error" class="form-error"></p>
+                </form>
+
+                <div class="login-divider"><span>OR</span></div>
+
+                <button class="button button-outline button-full" id="guest-login">
+                    CONTINUE AS GUEST
+                </button>
+
+                <p class="login-register">
+                    New to APLVERSE?
+                    <a href="#" id="signup-link">Create an account</a>
+                </p>
+
+                <p class="login-terms">
+                    By continuing, you agree to our
+                    <a href="#">Terms of Service</a> and
+                    <a href="#">Privacy Policy</a>.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- MAIN APPLICATION                      -->
+    <!-- ===================================== -->
+
+    <section id="app-screen" class="screen">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Open menu">☰</button>
+                <button class="topbar-logo" onclick="navigate('home')">
+                    APL<span>VERSE</span>
+                </button>
+            </div>
+
+            <div class="topbar-search">
+                <span>⌕</span>
+                <input type="search" id="global-search" placeholder="Search artists, communities, and more...">
+                <kbd>CTRL K</kbd>
+            </div>
+
+            <div class="topbar-right">
+                <button class="top-icon-button" id="notifications-button" aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="top-icon-button" id="messages-button" aria-label="Messages">✉</button>
+
+                <button class="top-profile-button" onclick="navigate('profile')">
+                    <span id="top-avatar-letter">M</span>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- APP BODY -->
+
+        <div class="app-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar" id="sidebar">
+
+                <div class="sidebar-section">
+                    <p class="sidebar-label">MENU</p>
+
+                    <button class="sidebar-link active" data-page="home" onclick="navigate('home')">
+                        <span class="sidebar-icon">⌂</span>
+                        <span>Home</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="explore" onclick="navigate('explore')">
+                        <span class="sidebar-icon">⌕</span>
+                        <span>Explore</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="artists" onclick="navigate('artists')">
+                        <span class="sidebar-icon">♙</span>
+                        <span>Artists</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="communities" onclick="navigate('communities')">
+                        <span class="sidebar-icon">◈</span>
+                        <span>Communities</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <p class="sidebar-label">APLVERSE</p>
+
+                    <button class="sidebar-link" data-page="live" onclick="navigate('live')">
+                        <span class="sidebar-icon">◉</span>
+                        <span>APL LIVE</span>
+                        <span class="sidebar-live-indicator"></span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="originals" onclick="navigate('originals')">
+                        <span class="sidebar-icon">▣</span>
+                        <span>APL ORIGINALS</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="newsroom" onclick="navigate('newsroom')">
+                        <span class="sidebar-icon">▤</span>
+                        <span>Newsroom</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="global" onclick="navigate('global')">
+                        <span class="sidebar-icon">◎</span>
+                        <span>Global Fan Zone</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <p class="sidebar-label">YOUR ACCOUNT</p>
+
+                    <button class="sidebar-link" data-page="memberships" onclick="navigate('memberships')">
+                        <span class="sidebar-icon">◇</span>
+                        <span>Memberships</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="store" onclick="navigate('store')">
+                        <span class="sidebar-icon">▧</span>
+                        <span>APL STORE</span>
+                    </button>
+
+                    <button class="sidebar-link" data-page="profile" onclick="navigate('profile')">
+                        <span class="sidebar-icon">○</span>
+                        <span>My Profile</span>
+                    </button>
+                </div>
+
+                <div class="sidebar-bottom">
+                    <div class="sidebar-account">
+                        <div class="sidebar-account-avatar" id="sidebar-avatar">M</div>
+                        <div class="sidebar-account-info">
+                            <strong id="sidebar-username">mordredus</strong>
+                            <small>APLVERSE MEMBER</small>
+                        </div>
+                        <button onclick="logout()" title="Sign out">↗</button>
+                    </div>
+
+                    <p class="sidebar-copyright">© 2026 APOLLO ENTERTAINMENT GROUP</p>
+                </div>
+
+            </aside>
+
+
+            <!-- MAIN CONTENT AREA -->
+
+            <main class="main-content" id="main-content">
+
+
+                <!-- ================================= -->
+                <!-- HOME PAGE                         -->
+                <!-- ================================= -->
+
+                <section class="page active" id="page-home">
+
+                    <div class="home-welcome">
+                        <div>
+                            <p class="eyebrow">THURSDAY, DECEMBER 31, 2026</p>
+                            <h1>Welcome back, <span id="welcome-name">Mordred</span>.</h1>
+                            <p>Your universe is waiting. Here's what's happening today.</p>
+                        </div>
+                        <div class="welcome-date">
+                            <span>YOUR UNIVERSE</span>
+                            <strong>01 / 01</strong>
+                        </div>
+                    </div>
+
+
+                    <!-- FEATURED HERO -->
+
+                    <section class="hero-section">
+
+                        <div class="hero-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1800&auto=format&fit=crop"
+                                alt="Concert crowd with stage lights"
+                                class="hero-image"
+                            >
+
+                            <div class="hero-shade"></div>
+
+                            <div class="hero-content">
+                                <span class="hero-kicker">THE WORLD OF APLVERSE</span>
+                                <h2>One universe.<br>Countless stories.</h2>
+                                <p>Discover artists, connect with fandoms, and experience entertainment in one place.</p>
+                                <button class="button button-light" onclick="navigate('explore')">
+                                    EXPLORE APLVERSE <span>→</span>
+                                </button>
+                            </div>
+
+                            <div class="hero-pagination">
+                                <span class="hero-page active"></span>
+                                <span class="hero-page"></span>
+                                <span class="hero-page"></span>
+                            </div>
+                        </div>
+
+                    </section>
+
+
+                    <!-- QUICK LINKS -->
+
+                    <section class="content-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR PLATFORM</p>
+                                <h2>Quick access.</h2>
+                            </div>
+                        </div>
+
+                        <div class="quick-link-grid">
+
+                            <button class="quick-link-card" onclick="navigate('artists')">
+                                <span class="quick-link-icon">♙</span>
+                                <strong>Artists</strong>
+                                <small>Discover your favorites</small>
+                                <span class="quick-link-arrow">↗</span>
+                            </button>
+
+                            <button class="quick-link-card" onclick="navigate('communities')">
+                                <span class="quick-link-icon">◈</span>
+                                <strong>Communities</strong>
+                                <small>Find your fandom</small>
+                                <span class="quick-link-arrow">↗</span>
+                            </button>
+
+                            <button class="quick-link-card" onclick="navigate('live')">
+                                <span class="quick-link-icon">◉</span>
+                                <strong>APL LIVE</strong>
+                                <small>Watch and connect</small>
+                                <span class="quick-link-arrow">↗</span>
+                            </button>
+
+                            <button class="quick-link-card" onclick="navigate('store')">
+                                <span class="quick-link-icon">▧</span>
+                                <strong>APL STORE</strong>
+                                <small>Official merchandise</small>
+                                <span class="quick-link-arrow">↗</span>
+                            </button>
+
+                        </div>
+                    </section>
+
+
+                    <!-- FEATURED COMMUNITIES -->
+
+                    <section class="content-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR FANDOM STARTS HERE</p>
+                                <h2>Featured communities.</h2>
+                            </div>
+                            <button class="text-link" onclick="navigate('communities')">VIEW ALL →</button>
+                        </div>
+
+                        <div class="featured-community-grid">
+
+                            <article class="community-feature-card" onclick="openCommunity('HN-DN')">
+                                <img
+                                    src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900&auto=format&fit=crop"
+                                    alt="Live concert lights"
+                                >
+                                <div class="community-feature-overlay">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>HN-DN</h3>
+                                    <p>APL LABELS · PERILS</p>
+                                    <span class="community-card-arrow">↗</span>
+                                </div>
+                            </article>
+
+                            <article class="community-feature-card" onclick="openCommunity('NMIXX')">
+                                <img
+                                    src="https://img.youtube.com/vi/7UecFm_bSTU/maxresdefault.jpg"
+                                    alt="NMIXX DASH official music video thumbnail"
+                                >
+                                <div class="community-feature-overlay">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>NMIXX</h3>
+                                    <p>JYP ENTERTAINMENT · NSWER</p>
+                                    <span class="community-card-arrow">↗</span>
+                                </div>
+                            </article>
+
+                            <article class="community-feature-card" onclick="openCommunity('MEOVV')">
+                                <img
+                                    src="https://img.youtube.com/vi/jpLHg-AsQV0/maxresdefault.jpg"
+                                    alt="MEOVV MEOW official music video thumbnail"
+                                >
+                                <div class="community-feature-overlay">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>MEOVV</h3>
+                                    <p>THEBLACKLABEL · PAWMPAWM</p>
+                                    <span class="community-card-arrow">↗</span>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+
+                    <!-- VIDEO SPOTLIGHT -->
+
+                    <section class="content-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">WATCH SOMETHING</p>
+                                <h2>Video spotlight.</h2>
+                            </div>
+                            <button class="text-link" onclick="navigate('originals')">MORE VIDEOS →</button>
+                        </div>
+
+                        <div class="video-spotlight-grid">
+
+                            <article class="video-card">
+                                <a href="https://www.youtube.com/watch?v=7UecFm_bSTU" target="_blank" rel="noopener">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/7UecFm_bSTU/hqdefault.jpg" alt="NMIXX DASH music video">
+                                        <span class="play-button">▶</span>
+                                        <span class="video-duration">OFFICIAL MV</span>
+                                    </div>
+                                </a>
+                                <div class="video-card-info">
+                                    <span class="video-category">K-POP · MUSIC VIDEO</span>
+                                    <h3>NMIXX — DASH</h3>
+                                    <p>Official music video · JYP Entertainment</p>
+                                </div>
+                            </article>
+
+                            <article class="video-card">
+                                <a href="https://www.youtube.com/watch?v=jpLHg-AsQV0" target="_blank" rel="noopener">
+                                    <div class="video-thumbnail">
+                                        <img src="https://img.youtube.com/vi/jpLHg-AsQV0/hqdefault.jpg" alt="MEOVV MEOW music video">
+                                        <span class="play-button">▶</span>
+                                        <span class="video-duration">OFFICIAL MV</span>
+                                    </div>
+                                </a>
+                                <div class="video-card-info">
+                                    <span class="video-category">K-POP · MUSIC VIDEO</span>
+                                    <h3>MEOVV — MEOW</h3>
+                                    <p>Official music video · THEBLACKLABEL</p>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+
+                    <!-- LATEST NEWS -->
+
+                    <section class="content-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">STAY IN THE LOOP</p>
+                                <h2>Latest updates.</h2>
+                            </div>
+                            <button class="text-link" onclick="navigate('newsroom')">NEWSROOM →</button>
+                        </div>
+
+                        <div class="news-list">
+
+                            <article class="news-item">
+                                <div class="news-thumbnail">
+                                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500&auto=format&fit=crop" alt="Concert lighting">
+                                </div>
+                                <div class="news-copy">
+                                    <span class="news-category">APLVERSE ANNOUNCEMENT</span>
+                                    <h3>Welcome to a connected entertainment universe.</h3>
+                                    <p>Explore artists and communities from participating entertainment companies.</p>
+                                    <small>APLVERSE OFFICIAL · PREVIEW</small>
+                                </div>
+                            </article>
+
+                            <article class="news-item">
+                                <div class="news-thumbnail">
+                                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&auto=format&fit=crop" alt="Microphone on stage">
+                                </div>
+                                <div class="news-copy">
+                                    <span class="news-category">ARTIST SPOTLIGHT</span>
+                                    <h3>Discover artists across different genres and scenes.</h3>
+                                    <p>Find new music, performances, and creative projects.</p>
+                                    <small>APLVERSE EDITORIAL · PREVIEW</small>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- EXPLORE PAGE                      -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-explore">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">THE WORLD IS YOURS TO DISCOVER</p>
+                        <h1>Explore.</h1>
+                        <p>Find new artists, communities, videos, and conversations.</p>
+                    </div>
+
+                    <div class="explore-search">
+                        <span>⌕</span>
+                        <input type="search" id="explore-search" placeholder="Search across APLVERSE...">
+                    </div>
+
+                    <div class="explore-tabs">
+                        <button class="filter-tab active" data-filter="all">For you</button>
+                        <button class="filter-tab" data-filter="artists">Artists</button>
+                        <button class="filter-tab" data-filter="communities">Communities</button>
+                        <button class="filter-tab" data-filter="videos">Videos</button>
+                    </div>
+
+                    <div class="explore-feature">
+                        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600&auto=format&fit=crop" alt="Concert stage">
+                        <div class="explore-feature-overlay">
+                            <span class="eyebrow">EDITOR'S PICK</span>
+                            <h2>Find your next favorite.</h2>
+                            <p>Explore artists and entertainment from around the world.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="section-heading">
+                            <h2>Trending communities.</h2>
+                        </div>
+
+                        <div class="artist-grid">
+
+                            <article class="artist-card explore-card" data-category="communities" data-search="hn dn apl labels">
+                                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700&auto=format&fit=crop" alt="Concert crowd">
+                                <div class="artist-card-info">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>HN-DN</h3>
+                                    <p>APL LABELS</p>
+                                    <button class="small-action" onclick="openCommunity('HN-DN')">VISIT COMMUNITY</button>
+                                </div>
+                            </article>
+
+                            <article class="artist-card explore-card" data-category="communities" data-search="nmixx jyp entertainment">
+                                <img src="https://img.youtube.com/vi/7UecFm_bSTU/maxresdefault.jpg" alt="NMIXX DASH thumbnail">
+                                <div class="artist-card-info">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>NMIXX</h3>
+                                    <p>JYP ENTERTAINMENT</p>
+                                    <button class="small-action" onclick="openCommunity('NMIXX')">VISIT COMMUNITY</button>
+                                </div>
+                            </article>
+
+                            <article class="artist-card explore-card" data-category="communities" data-search="meovv theblacklabel">
+                                <img src="https://img.youtube.com/vi/jpLHg-AsQV0/maxresdefault.jpg" alt="MEOVV MEOW thumbnail">
+                                <div class="artist-card-info">
+                                    <span class="verified-badge">✓ VERIFIED</span>
+                                    <h3>MEOVV</h3>
+                                    <p>THEBLACKLABEL</p>
+                                    <button class="small-action" onclick="openCommunity('MEOVV')">VISIT COMMUNITY</button>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- ARTISTS PAGE                      -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-artists">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">MEET THE ARTISTS</p>
+                        <h1>Artists.</h1>
+                        <p>Discover performers, creators, and groups across participating agencies.</p>
+                    </div>
+
+                    <div class="directory-toolbar">
+                        <input type="search" id="artist-search" placeholder="Search artist or agency...">
+                        <select id="agency-filter">
+                            <option value="all">All agencies</option>
+                            <option value="APL LABELS">APL LABELS</option>
+                            <option value="JYP ENTERTAINMENT">JYP ENTERTAINMENT</option>
+                            <option value="THEBLACKLABEL">THEBLACKLABEL</option>
+                        </select>
+                    </div>
+
+                    <div class="artist-grid" id="artist-directory">
+
+                        <article class="artist-card directory-card" data-agency="APL LABELS" data-search="hn dn">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700&auto=format&fit=crop" alt="Concert image">
+                            <div class="artist-card-info">
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>HN-DN</h3>
+                                <p>APL LABELS</p>
+                                <button class="small-action" onclick="openCommunity('HN-DN')">VIEW PROFILE</button>
+                            </div>
+                        </article>
+
+                        <article class="artist-card directory-card" data-agency="JYP ENTERTAINMENT" data-search="nmixx">
+                            <img src="https://img.youtube.com/vi/7UecFm_bSTU/maxresdefault.jpg" alt="NMIXX official video thumbnail">
+                            <div class="artist-card-info">
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>NMIXX</h3>
+                                <p>JYP ENTERTAINMENT</p>
+                                <button class="small-action" onclick="openCommunity('NMIXX')">VIEW PROFILE</button>
+                            </div>
+                        </article>
+
+                        <article class="artist-card directory-card" data-agency="THEBLACKLABEL" data-search="meovv">
+                            <img src="https://img.youtube.com/vi/jpLHg-AsQV0/maxresdefault.jpg" alt="MEOVV official video thumbnail">
+                            <div class="artist-card-info">
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>MEOVV</h3>
+                                <p>THEBLACKLABEL</p>
+                                <button class="small-action" onclick="openCommunity('MEOVV')">VIEW PROFILE</button>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- COMMUNITIES PAGE                  -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-communities">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">CONNECT WITH FANDOMS</p>
+                        <h1>Communities.</h1>
+                        <p>Every artist has a space. Find yours.</p>
+                    </div>
+
+                    <div class="community-banner">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1500&auto=format&fit=crop" alt="Concert audience">
+                        <div class="community-banner-copy">
+                            <span class="eyebrow">YOUR PEOPLE ARE HERE</span>
+                            <h2>More than a fandom.</h2>
+                            <p>A place to share, discuss, celebrate, and support the artists you love.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>All communities.</h2>
+                    </div>
+
+                    <div class="community-directory">
+
+                        <article class="community-row" onclick="openCommunity('HN-DN')">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300&auto=format&fit=crop" alt="HN-DN placeholder">
+                            <div>
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>HN-DN</h3>
+                                <p>APL LABELS · PERILS</p>
+                            </div>
+                            <button class="small-action">OPEN →</button>
+                        </article>
+
+                        <article class="community-row" onclick="openCommunity('NMIXX')">
+                            <img src="https://img.youtube.com/vi/7UecFm_bSTU/hqdefault.jpg" alt="NMIXX thumbnail">
+                            <div>
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>NMIXX</h3>
+                                <p>JYP ENTERTAINMENT · NSWER</p>
+                            </div>
+                            <button class="small-action">OPEN →</button>
+                        </article>
+
+                        <article class="community-row" onclick="openCommunity('MEOVV')">
+                            <img src="https://img.youtube.com/vi/jpLHg-AsQV0/hqdefault.jpg" alt="MEOVV thumbnail">
+                            <div>
+                                <span class="verified-badge">✓ VERIFIED</span>
+                                <h3>MEOVV</h3>
+                                <p>THEBLACKLABEL · PAWMPAWM</p>
+                            </div>
+                            <button class="small-action">OPEN →</button>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- COMMUNITY DETAIL                  -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-community-detail">
+
+                    <button class="back-link" onclick="navigate('communities')">← BACK TO COMMUNITIES</button>
+
+                    <div class="community-detail-hero" id="community-detail-hero">
+                        <img id="community-cover" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1600&auto=format&fit=crop" alt="Community cover">
+                        <div class="community-detail-shade"></div>
+                        <div class="community-detail-title">
+                            <span class="verified-badge">✓ VERIFIED COMMUNITY</span>
+                            <h1 id="community-detail-name">HN-DN</h1>
+                            <p id="community-detail-agency">APL LABELS</p>
+                        </div>
+                    </div>
+
+                    <div class="community-detail-tabs">
+                        <button class="active">HOME</button>
+                        <button>ARTISTS</button>
+                        <button>MEDIA</button>
+                        <button>MEMBERSHIP</button>
+                    </div>
+
+                    <div class="community-detail-layout">
+
+                        <div class="community-feed-column">
+                            <div class="post-composer">
+                                <div class="user-avatar">M</div>
+                                <button onclick="showToast('Posting will be available when the backend is connected.')">Share something with the community...</button>
+                            </div>
+
+                            <article class="feed-post">
+                                <div class="post-header">
+                                    <div class="post-avatar">APL</div>
+                                    <div>
+                                        <strong id="community-post-author">HN-DN OFFICIAL</strong>
+                                        <small>Official community announcement · Demo post</small>
+                                    </div>
+                                    <span class="post-menu">•••</span>
+                                </div>
+                                <p>Welcome to the official community. This is where artist updates, announcements, and fan conversations will appear.</p>
+                                <div class="post-image">
+                                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&auto=format&fit=crop" alt="Concert lights">
+                                </div>
+                                <div class="post-actions">
+                                    <button class="like-button" onclick="toggleLike(this)">♡ LIKE</button>
+                                    <button onclick="showToast('Comments are part of the demo.')">◯ COMMENT</button>
+                                    <button onclick="showToast('Share feature coming soon.')">↗ SHARE</button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <aside class="community-about-card">
+                            <p class="eyebrow">ABOUT THIS COMMUNITY</p>
+                            <h3 id="community-about-name">HN-DN</h3>
+                            <p id="community-about-description">The official artist community.</p>
+                            <button class="button button-light button-full" onclick="showToast('You are viewing a demo community.')">JOIN COMMUNITY</button>
+                            <div class="about-meta">
+                                <span>✓ Officially verified</span>
+                                <span>Global community</span>
+                            </div>
+                        </aside>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- APL LIVE                          -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-live">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">LIVE ENTERTAINMENT</p>
+                        <h1>APL LIVE.</h1>
+                        <p>Broadcasts, artist appearances, and live experiences.</p>
+                    </div>
+
+                    <div class="live-feature">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1600&auto=format&fit=crop" alt="Live stage">
+                        <div class="live-feature-overlay">
+                            <span class="live-pill">● LIVE EXPERIENCE</span>
+                            <h2>Be there.<br>Wherever you are.</h2>
+                            <p>Watch artist broadcasts and special events.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>Featured video content.</h2>
+                    </div>
+
+                    <div class="video-spotlight-grid">
+
+                        <article class="video-card">
+                            <div class="video-embed">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/7UecFm_bSTU"
+                                    title="NMIXX DASH official music video"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="video-card-info">
+                                <span class="video-category">NMIXX · OFFICIAL MUSIC VIDEO</span>
+                                <h3>DASH</h3>
+                                <p>JYP Entertainment</p>
+                            </div>
+                        </article>
+
+                        <article class="video-card">
+                            <div class="video-embed">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/jpLHg-AsQV0"
+                                    title="MEOVV MEOW official music video"
+                                    loading="lazy"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="video-card-info">
+                                <span class="video-category">MEOVV · OFFICIAL MUSIC VIDEO</span>
+                                <h3>MEOW</h3>
+                                <p>THEBLACKLABEL</p>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <div class="empty-state">
+                        <span>◉</span>
+                        <h2>No artist is live right now.</h2>
+                        <p>Upcoming broadcasts and live schedules will appear here.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- APL ORIGINALS                     -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-originals">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">EXCLUSIVE CONTENT</p>
+                        <h1>APL ORIGINALS.</h1>
+                        <p>Original series, behind-the-scenes footage, interviews, and more.</p>
+                    </div>
+
+                    <div class="originals-hero">
+                        <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1600&auto=format&fit=crop" alt="Stage performance">
+                        <div class="originals-hero-overlay">
+                            <span class="eyebrow">COMING TO YOUR SCREEN</span>
+                            <h2>Stories beyond the stage.</h2>
+                            <p>Go behind the scenes with the artists you follow.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>Featured videos.</h2>
+                    </div>
+
+                    <div class="video-spotlight-grid">
+                        <article class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800&auto=format&fit=crop" alt="Behind the scenes">
+                                <span class="play-button">▶</span>
+                            </div>
+                            <div class="video-card-info">
+                                <span class="video-category">BEHIND THE SCENES · PLACEHOLDER</span>
+                                <h3>Inside the Practice Room</h3>
+                                <p>APL ORIGINALS</p>
+                            </div>
+                        </article>
+
+                        <article class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800&auto=format&fit=crop" alt="Interview microphone">
+                                <span class="play-button">▶</span>
+                            </div>
+                            <div class="video-card-info">
+                                <span class="video-category">INTERVIEW · PLACEHOLDER</span>
+                                <h3>Off the Record</h3>
+                                <p>APL ORIGINALS</p>
+                            </div>
+                        </article>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- NEWSROOM                          -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-newsroom">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">THE LATEST FROM YOUR UNIVERSE</p>
+                        <h1>APL Newsroom.</h1>
+                        <p>Announcements, updates, and stories from participating agencies.</p>
+                    </div>
+
+                    <article class="news-feature">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&auto=format&fit=crop" alt="Concert event">
+                        <div class="news-feature-overlay">
+                            <span class="eyebrow">APLVERSE EDITORIAL</span>
+                            <h2>Entertainment, connected.</h2>
+                            <p>Everything happening across your universe.</p>
+                        </div>
+                    </article>
+
+                    <div class="news-list newsroom-list">
+                        <article class="news-item">
+                            <div class="news-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&auto=format&fit=crop" alt="Microphone">
+                            </div>
+                            <div class="news-copy">
+                                <span class="news-category">PLATFORM UPDATE</span>
+                                <h3>APLVERSE preview experience is now available.</h3>
+                                <p>Explore the interface and its planned features.</p>
+                                <small>APLVERSE OFFICIAL · DEMO</small>
+                            </div>
+                        </article>
+
+                        <article class="news-item">
+                            <div class="news-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=500&auto=format&fit=crop" alt="Audience">
+                            </div>
+                            <div class="news-copy">
+                                <span class="news-category">COMMUNITY</span>
+                                <h3>Discover artist communities from around the world.</h3>
+                                <p>Find your fandom and join the conversation.</p>
+                                <small>APLVERSE EDITORIAL · DEMO</small>
+                            </div>
+                        </article>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- GLOBAL FAN ZONE                   -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-global">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">FANDOM WITHOUT BORDERS</p>
+                        <h1>Global Fan Zone.</h1>
+                        <p>Connect with fans, share experiences, and discover different fandom cultures.</p>
+                    </div>
+
+                    <div class="global-hero">
+                        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1600&auto=format&fit=crop" alt="People at an event">
+                        <div class="global-hero-overlay">
+                            <h2>One world.<br>Many fandoms.</h2>
+                        </div>
+                    </div>
+
+                    <div class="global-topic-grid">
+                        <button onclick="showToast('Fan discussions are demo content.')">
+                            <span>◈</span>
+                            <strong>Fan discussions</strong>
+                            <small>Talk about your favorites.</small>
+                        </button>
+                        <button onclick="showToast('Fan projects are demo content.')">
+                            <span>✦</span>
+                            <strong>Fan projects</strong>
+                            <small>Share creative projects.</small>
+                        </button>
+                        <button onclick="showToast('Global events are demo content.')">
+                            <span>◎</span>
+                            <strong>Global events</strong>
+                            <small>Discover fandom events.</small>
+                        </button>
+                        <button onclick="showToast('Fan stories are demo content.')">
+                            <span>▤</span>
+                            <strong>Fan stories</strong>
+                            <small>Share your experiences.</small>
+                        </button>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- MEMBERSHIPS                       -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-memberships">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">YOUR MEMBERSHIP CENTER</p>
+                        <h1>Memberships.</h1>
+                        <p>Keep your artist memberships organized in one place.</p>
+                    </div>
+
+                    <div class="membership-hero">
+                        <div>
+                            <span class="eyebrow">MEMBERSHIP MANAGEMENT</span>
+                            <h2>Your fandom.<br>Your membership.</h2>
+                            <p>Access membership information from participating artist communities.</p>
+                        </div>
+                        <span class="membership-symbol">◇</span>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>Available memberships.</h2>
+                    </div>
+
+                    <div class="membership-card">
+                        <div class="membership-card-top">
+                            <span class="verified-badge">HN-DN OFFICIAL</span>
+                            <span class="membership-status">DEMO LISTING</span>
+                        </div>
+                        <h3>PERILS MEMBERSHIP</h3>
+                        <p>Official HN-DN community membership.</p>
+                        <div class="membership-tiers">
+                            <div><strong>PERILS</strong><small>Standard package</small></div>
+                            <div><strong>PERILS+</strong><small>Expanded package</small></div>
+                            <div><strong>PERILS++</strong><small>Premium package</small></div>
+                        </div>
+                        <button class="button button-light" onclick="showToast('Membership checkout is not connected in this preview.')">VIEW MEMBERSHIP</button>
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- STORE                             -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-store">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">OFFICIAL ARTIST MERCHANDISE</p>
+                        <h1>APL STORE.</h1>
+                        <p>Collections, collectibles, apparel, and official goods.</p>
+                    </div>
+
+                    <div class="store-hero">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1600&auto=format&fit=crop" alt="Fashion collection">
+                        <div class="store-hero-overlay">
+                            <span class="eyebrow">STYLE YOUR UNIVERSE</span>
+                            <h2>Wear what you love.</h2>
+                            <p>Discover artist-inspired collections.</p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2>Featured collections.</h2>
+                    </div>
+
+                    <div class="store-grid">
+
+                        <article class="store-card">
+                            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=800&auto=format&fit=crop" alt="Clothing collection">
+                            <div>
+                                <span class="video-category">HN-DN COLLECTION</span>
+                                <h3>PERILS ACADEMY</h3>
+                                <p>Academy-inspired merchandise.</p>
+                                <button class="small-action" onclick="showToast('Store checkout is not connected.')">EXPLORE</button>
+                            </div>
+                        </article>
+
+                        <article class="store-card">
+                            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&auto=format&fit=crop" alt="Streetwear">
+                            <div>
+                                <span class="video-category">HN-DN COLLECTION</span>
+                                <h3>SIXTH SENSE</h3>
+                                <p>Streetwear-inspired collection.</p>
+                                <button class="small-action" onclick="showToast('Store checkout is not connected.')">EXPLORE</button>
+                            </div>
+                        </article>
+
+                        <article class="store-card">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&auto=format&fit=crop" alt="Fashion accessories">
+                            <div>
+                                <span class="video-category">HN-DN COLLECTION</span>
+                                <h3>AFTERHOURS</h3>
+                                <p>Nightlife-inspired collection.</p>
+                                <button class="small-action" onclick="showToast('Store checkout is not connected.')">EXPLORE</button>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================= -->
+                <!-- PROFILE                           -->
+                <!-- ================================= -->
+
+                <section class="page" id="page-profile">
+
+                    <div class="page-title-block">
+                        <p class="eyebrow">YOUR APLVERSE ACCOUNT</p>
+                        <h1>My profile.</h1>
+                        <p>Manage your public profile and account information.</p>
+                    </div>
+
+                    <div class="profile-cover">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&auto=format&fit=crop" alt="Concert background">
+                    </div>
+
+                    <div class="profile-main-card">
+                        <div class="profile-avatar-large" id="profile-avatar">M</div>
+                        <div class="profile-main-info">
+                            <span class="eyebrow">APLVERSE MEMBER</span>
+                            <h2 id="profile-display-name">Mordred</h2>
+                            <p id="profile-handle">@mordredus</p>
+                        </div>
+                        <button class="button button-outline" onclick="showToast('Profile editing is not connected yet.')">EDIT PROFILE</button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div><strong>0</strong><small>Following</small></div>
+                        <div><strong>0</strong><small>Followers</small></div>
+                        <div><strong>1</strong><small>Community</small></div>
+                    </div>
+
+                    <div class="profile-settings">
+                        <h2>Account settings</h2>
+                        <button onclick="showToast('Account settings are not connected yet.')">Personal information <span>→</span></button>
+                        <button onclick="showToast('Privacy settings are not connected yet.')">Privacy and security <span>→</span></button>
+                        <button onclick="showToast('Notification settings are not connected yet.')">Notification preferences <span>→</span></button>
+                        <button onclick="logout()">Sign out <span>↗</span></button>
+                    </div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- MOBILE BOTTOM NAVIGATION              -->
+        <!-- ===================================== -->
+
+        <nav class="mobile-bottom-nav">
+
+            <button class="mobile-nav-item active" data-page="home" onclick="navigate('home')">
+                <span>⌂</span>
+                <small>Home</small>
+            </button>
+
+            <button class="mobile-nav-item" data-page="explore" onclick="navigate('explore')">
+                <span>⌕</span>
+                <small>Explore</small>
+            </button>
+
+            <button class="mobile-nav-item" data-page="communities" onclick="navigate('communities')">
+                <span>◈</span>
+                <small>Community</small>
+            </button>
+
+            <button class="mobile-nav-item" data-page="live" onclick="navigate('live')">
+                <span>◉</span>
+                <small>Live</small>
+            </button>
+
+            <button class="mobile-nav-item" data-page="profile" onclick="navigate('profile')">
+                <span>○</span>
+                <small>Profile</small>
+            </button>
+
+        </nav>
+
+    </section>
+
+
+    <!-- ===================================== -->
+    <!-- NOTIFICATION PANEL                    -->
+    <!-- ===================================== -->
+
+    <div class="floating-panel" id="notification-panel">
+        <div class="floating-panel-heading">
+            <strong>Notifications</strong>
+            <button onclick="closePanels()">×</button>
+        </div>
+        <div class="notification-empty">
+            <span>♧</span>
+            <strong>You're all caught up.</strong>
+            <small>New updates will appear here.</small>
+        </div>
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- MESSAGE PANEL                         -->
+    <!-- ===================================== -->
+
+    <div class="floating-panel" id="message-panel">
+        <div class="floating-panel-heading">
+            <strong>Messages</strong>
+            <button onclick="closePanels()">×</button>
+        </div>
+        <div class="notification-empty">
+            <span>✉</span>
+            <strong>No messages yet.</strong>
+            <small>Your conversations will appear here.</small>
+        </div>
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- TOAST NOTIFICATION                    -->
+    <!-- ===================================== -->
+
+    <div class="toast" id="toast"></div>
+
+
+    <!-- ===================================== -->
+    <!-- JAVASCRIPT                            -->
+    <!-- ===================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
